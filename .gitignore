@@ -1,0 +1,16 @@
+# Données et sujet
+*.csv
+!data.csv
+*.pdf
+
+# Python
+__pycache__/
+*.pyc
+
+# Environnement virtuel
+.venv/
+venv/
+
+# Éditeurs
+.vscode/
+.idea/
