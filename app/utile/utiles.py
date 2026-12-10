@@ -1,7 +1,6 @@
 import pandas as pd
-from utile.constants import FEATURES
+from utile.constants import COLUMNS
 
 def read_pandas_csv(path: str):
-    data = pd.read_csv(path, header=None, names=FEATURES)
-    return data
+    return pd.read_csv(path, header=None, names=COLUMNS)
 
