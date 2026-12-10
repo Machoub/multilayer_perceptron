@@ -1,3 +1,8 @@
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+DATA_DIR = ROOT / "data"
+
 FEATURES = [
     "radius", "texture", "perimeter", "area", "smoothness",
     "compactness", "concavity", "concave_points", "symmetry", "fractal_dimension",
