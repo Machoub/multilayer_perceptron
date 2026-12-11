@@ -6,11 +6,11 @@ from utile.constants import DATA_DIR
 
 def set_args():
     parser = argparse.ArgumentParser(  
-        description='sum the integers at the command line')
-    parser.add_argument("dataset", help="/Path dataset to split")
-    parser.add_argument("--ratio", type=float, default=0.8, help="Train ratio")
-    parser.add_argument("--seed", type=int, default=42, help="seed for same split")
-    parser.add_argument("--out", type=Path, default=DATA_DIR, help="Path of train.csv validation.csv")
+        description='Split a dataset into training and validation sets')
+    parser.add_argument("dataset", help="Path to the CSV file to split")
+    parser.add_argument("--ratio", type=float, default=0.8, help="Share of the data used for training, between 0 and 1 (default: %(default)s)")
+    parser.add_argument("--seed", type=int, default=42, help="Random seed, the same seed always gives the same split (default: %(default)s)")
+    parser.add_argument("--out", type=Path, default=DATA_DIR, help="Output folder for train.csv and validation.csv (default: %(default)s)")
 
     return parser.parse_args()
 

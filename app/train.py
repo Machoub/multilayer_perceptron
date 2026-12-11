@@ -1,8 +1,37 @@
 import numpy as np
+import pandas as pd
+from sklearn.preprocessing import StandardScaler
+import argparse
 from utile.constants import DATA_DIR
+from utile.utiles import read_pandas_csv
+
+def parsing_data(data: pd.DataFrame, scaler=None):
+    X = data.drop(columns=["id", "diagnosis"]).to_numpy()
+    y = data["diagnosis"].map({"M":1,"B":0}).to_numpy()
+ 
+    if scaler is None:
+        scaler = StandardScaler()
+        X = scaler.fit_transform(X)
+        return X, y, scaler
+    X = scaler.transform(X)
+    return X, y
+
 
 def set_args():
-    pass
+    parser = argparse.ArgumentParser()
+    parser.add_argument("dataset", nargs=2, help="Paths to the training and validation CSV files, in that order")
+    parser.add_argument("--layer",type=int, nargs="+", required=True, help="Number of neurons in each hidden layer (e.g. --layer 24 24 24)")
+    parser.add_argument("--epochs", type=int, required=True, help="Number of full passes over the training set")
+    parser.add_argument("--activation", choices=["sigmoid", "relu", "softmax"], default="sigmoid", help="Hidden activation")
+    parser.add_argument("--loss", required=True, help="Loss function to minimize (e.g. categoricalCrossentropy)")
+    parser.add_argument("--batch_size", type=int, help="Number of samples processed before each weight update")
+    parser.add_argument("--learning_rate", type=float, required=True, help="Step size of each weight update (e.g. 0.0314)")
+    return parser.parse_args()
 
 if __name__ == "__main__":
-    set_args()
+    args = set_args()
+    data_train = read_pandas_csv(args.dataset[0])
+    data_val = read_pandas_csv(args.dataset[1])
+
+    X_train, y_train, scaler = parsing_data(data_train)
+    X_val, y_val = parsing_data(data_val, scaler)
