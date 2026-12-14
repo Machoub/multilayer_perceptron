@@ -4,6 +4,7 @@ from sklearn.preprocessing import StandardScaler
 import argparse
 from utile.constants import DATA_DIR
 from utile.utiles import read_pandas_csv
+from mlp.model import MLP
 
 def parsing_data(data: pd.DataFrame, scaler=None):
     X = data.drop(columns=["id", "diagnosis"]).to_numpy()
@@ -14,15 +15,15 @@ def parsing_data(data: pd.DataFrame, scaler=None):
         X = scaler.fit_transform(X)
         return X, y, scaler
     X = scaler.transform(X)
-    return X, y, scaler
+    return X, y, None
 
 
 def set_args():
     parser = argparse.ArgumentParser()
     parser.add_argument("dataset", nargs=2, help="Paths to the training and validation CSV files, in that order")
-    parser.add_argument("--layer",type=int, nargs="+",default=[24, 24], help="Number of neurons in each hidden layer (e.g. --layer 24 24 24)")
+    parser.add_argument("--layer",type=int, nargs="+",default=[24, 24, 24], help="Number of neurons in each hidden layer (e.g. --layer 24 24 24)")
     parser.add_argument("--epochs", type=int, required=True, help="Number of full passes over the training set")
-    parser.add_argument("--activation", choices=["sigmoid", "relu", "softmax"], default="sigmoid", help="Hidden activation")
+    parser.add_argument("--activation", choices=["sigmoid", "relu", "softmax"], default=["relu","softmax"], help="Hidden activation")
     parser.add_argument("--loss", required=True, help="Loss function to minimize (e.g. categoricalCrossentropy)")
     parser.add_argument("--batch_size", type=int,default=None, help="Number of samples processed before each weight update")
     parser.add_argument("--learning_rate", type=float, required=True, help="Step size of each weight update (e.g. 0.0314)")
@@ -35,3 +36,7 @@ if __name__ == "__main__":
 
     X_train, y_train, scaler = parsing_data(data_train)
     X_val, y_val, _ = parsing_data(data_val, scaler)
+    # print(X_train.shape)
+    model = MLP(args.learning_rate, args.batch_size, args.layer, args.loss, args.activation)
+    weight, bias = MLP.init_params(X_train)
+    print(weight.shape, bias.shape)
