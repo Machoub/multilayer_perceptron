@@ -8,14 +8,28 @@ class MLP:
         self.loss = loss
         self.activation = activations
 
-    def init_params(X):
-        w = np.random.rand(X.shape[1], 1)
-        b = np.random.rand(1)
-        return w,b
+    def init_params(self, X, y, network):
+        params = {}
+        lenNetwork = len(network) - 1
+        for i, network in enumerate(network):
+            if lenNetwork < len(network):
+                params{
+                    f'W{i}': np.random.randn(network,1 if i == 0 else network[i - 1]) * np.sqrt(2.0/network), f'b{i}': np.zeros(1)
+                }
 
-    # def createNetwork(X,):
+
         
 
+    def createNetwork(self, X, y):
+        input = X.shape[1]
+        output = np.unique(y).shape[0]
+        hiden_layers = self.h_layers
+        network = []
+        network.append(input)
+        network.extend(hiden_layers)
+        network.append(output)
+        return network
+        
     # def forward_propagation():
 
     # def backward_propagation():
