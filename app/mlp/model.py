@@ -11,10 +11,10 @@ class MLP:
     def init_params(self, X, y, network):
         params = {}
         lenNetwork = len(network) - 1
-        for i, network in enumerate(network):
+        for i, layer in enumerate(network):
             if lenNetwork < len(network):
                 params{
-                    f'W{i}': np.random.randn(network,1 if i == 0 else network[i - 1]) * np.sqrt(2.0/network), f'b{i}': np.zeros(1)
+                    f'W{i}': np.random.randn(layer,1 if i == 0 else layer[i - 1]) * np.sqrt(2.0/layer), f'b{i}': np.zeros(1)
                 }
 
 
