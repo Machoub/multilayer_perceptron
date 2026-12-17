@@ -31,7 +31,9 @@ class MLP:
         cache = {}
         X= X.T
         for i, (W, b) in enumerate(params):
-            cache[f'Z{i+1}'] = np.dot(X,)
+            cache[f'Z{i+1}'] = np.dot(params[f'W{1}'], X) + params[f'b{1}']
+
+        print(cache)
 
 
 
