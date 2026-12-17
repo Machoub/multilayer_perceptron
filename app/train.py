@@ -36,12 +36,15 @@ if __name__ == "__main__":
 
     X_train, y_train, scaler = parsing_data(data_train)
     X_val, y_val, _ = parsing_data(data_val, scaler)
-    print(X_train)
-    print(X_train.shape)
-    print(y_train)
-    print(np.unique(y_train).shape[0])
+    
     model = MLP(args.learning_rate, args.batch_size, args.layer, args.loss, args.activation)
     network = model.createNetwork(X_train, y_train)
-    params = model.init_params(X_train, y_train, network)
-    print(network)
+    params = model.init_params(network)
+    model.forward_propagation(X_train, params, network)
+    # print(network)
+    # print(X_train.shape)
+    # print(X_train.T.shape)
+    
+    # print(params['W1'].shape)
+    # print(params['b1'].shape)
     # print(weight.shape, bias.shape)
