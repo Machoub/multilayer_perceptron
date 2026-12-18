@@ -1,4 +1,5 @@
 import numpy as np
+from mlp.activations import relu, relu_deriv, sigmoid, sigmoid_deriv, softmax
 
 class MLP:
     def __init__(self, learning_rate, batch, layers, loss, activations):
@@ -6,7 +7,13 @@ class MLP:
         self.batch = batch
         self.h_layers = layers
         self.loss = loss
-        self.activation = activations
+        self.activation = {
+            'hidden': relu if activations == "relu" else sigmoid,
+            'output': softmax
+        }
+        self.deriv = {
+            'd_hidden': relu_deriv if activations == "relu" else sigmoid_deriv
+        }
 
     def init_params(self, network):
         params = {}
@@ -19,7 +26,7 @@ class MLP:
                 
     def createNetwork(self, X, y):
         input = X.shape[1]
-        output = np.unique(y).shape[0]
+        output = y.shape[0]
         hiden_layers = self.h_layers
         network = []
         network.append(input)
@@ -29,14 +36,25 @@ class MLP:
         
     def forward_propagation(self, X, params, network):
         cache = {}
-        X= X.T
-        for i, (W, b) in enumerate(params):
-            cache[f'Z{i+1}'] = np.dot(params[f'W{1}'], X) + params[f'b{1}']
-
-        print(cache)
-
-
-
-    # def backward_propagation():
+        cache['A0'] = X.T
+        output = len(network) - 1
+        for idx in range(1, len(network)):
+            cache[f'Z{idx}'] = np.dot(params[f'W{idx}'], cache[f'A{idx-1}']) + params[f'b{idx}']
+            if output == idx:
+                cache[f'A{idx}'] = self.activation['output'](cache[f'Z{idx}'])
+            else:
+                cache[f'A{idx}'] = self.activation['hidden'](cache[f'Z{idx}'])
+        return cache
+            
+    def backward_propagation(self, X, y, cache, network):
+        m = X.shape[0]
+        dA = cache['A4'] - y
+        grads = {}
+        for idx in reversed(range(len(network))):
+            print(idx)
+        
+        print(m)
+        print(y.shape)
+        print(cache['A3'].shape)
 
     # def fit():

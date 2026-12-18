@@ -8,7 +8,7 @@ from mlp.model import MLP
 
 def parsing_data(data: pd.DataFrame, scaler=None):
     X = data.drop(columns=["id", "diagnosis"]).to_numpy()
-    y = data["diagnosis"].map({"M":1,"B":0}).to_numpy()
+    y = pd.get_dummies(data["diagnosis"], dtype=float).to_numpy().T
  
     if scaler is None:
         scaler = StandardScaler()
@@ -23,7 +23,7 @@ def set_args():
     parser.add_argument("dataset", nargs=2, help="Paths to the training and validation CSV files, in that order")
     parser.add_argument("--layer",type=int, nargs="+",default=[24, 24, 24], help="Number of neurons in each hidden layer (e.g. --layer 24 24 24)")
     parser.add_argument("--epochs", type=int, required=True, help="Number of full passes over the training set")
-    parser.add_argument("--activation", choices=["sigmoid", "relu", "softmax"], default=["relu","softmax"], help="Hidden activation")
+    parser.add_argument("--activation", choices=["sigmoid", "relu"], default="relu", help="Hidden activation")
     parser.add_argument("--loss", required=True, help="Loss function to minimize (e.g. categoricalCrossentropy)")
     parser.add_argument("--batch_size", type=int,default=None, help="Number of samples processed before each weight update")
     parser.add_argument("--learning_rate", type=float, required=True, help="Step size of each weight update (e.g. 0.0314)")
@@ -40,11 +40,6 @@ if __name__ == "__main__":
     model = MLP(args.learning_rate, args.batch_size, args.layer, args.loss, args.activation)
     network = model.createNetwork(X_train, y_train)
     params = model.init_params(network)
-    model.forward_propagation(X_train, params, network)
-    # print(network)
-    # print(X_train.shape)
-    # print(X_train.T.shape)
-    
-    # print(params['W1'].shape)
-    # print(params['b1'].shape)
-    # print(weight.shape, bias.shape)
+    cache = model.forward_propagation(X_train, params, network)
+    prop = model.backward_propagation(X_train ,y_train, cache, network)
+
